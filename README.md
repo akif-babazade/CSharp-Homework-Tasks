@@ -1,46 +1,45 @@
-# C# Homework Tasks
+# C# Ev Tapşırıqları
 
-Two C# console applications (.NET 10) written as homework assignments.
-Both live in a single solution: `CSharp-Homework-Tasks.slnx`.
+Müəllimin verdiyi iki ev tapşırığı. Hər ikisi C# (.NET 10) konsol tətbiqidir və bir solution-da birləşdirilib: `CSharp-Homework-Tasks.slnx`.
 
-| # | Project | Topics |
-|---|---------|--------|
-| 1 | [Task1-InterfaceStaticExtension](Task1-InterfaceStaticExtension) | Interfaces, abstract classes, inheritance, extension methods |
-| 2 | [Task2-OnlineShopping](Task2-OnlineShopping) | Interfaces, dependency injection via constructor, service classes |
+| # | Layihə | Mövzu |
+|---|--------|-------|
+| 1 | [Task1-InterfaceStaticExtension](Task1-InterfaceStaticExtension) | Interface, abstract class, miras (inheritance), extension metod |
+| 2 | [Task2-OnlineShopping](Task2-OnlineShopping) | Interface, constructor vasitəsilə asılılığın ötürülməsi, servis sinifləri |
 
-## Task 1 - Bank cards (Interface + Static Extension)
+## Tapşırıq 1 - Bank kartları (Interface + Static Extension)
 
-A small card management system.
+Kartların idarə olunması üçün kiçik sistem.
 
-- `Card` - abstract base class with `Id`, `Balance`, `Bonus` and a validated `CardNumber` (exactly 16 digits).
-- `DebitCard` - can only spend the money on the balance.
-- `CreditCard` - can spend the balance and then dip into its `Limit`.
-- `ICardService` / `CardService` - add cards (duplicate numbers are rejected) and find a card by number.
-- `CardExtensions.MaskCardNumber()` - extension method that prints a card number as `1234********3456`.
+- `Card` - abstract baza sinif: `Id`, `Balance`, `Bonus` və yoxlanılan `CardNumber` (düz 16 rəqəm).
+- `DebitCard` - yalnız balansdakı pulu xərcləyə bilər.
+- `CreditCard` - əvvəlcə balansı, sonra `Limit` hesabına xərcləyir.
+- `ICardService` / `CardService` - kart əlavə etmə (eyni nömrəli kart əlavə olunmur) və nömrəyə görə axtarış.
+- `CardExtensions.MaskCardNumber()` - extension metod, kart nömrəsini `1234********3456` formatında göstərir.
 
-## Task 2 - Online shop
+## Tapşırıq 2 - Onlayn mağaza
 
-A simple product and order system.
+Məhsul və sifariş idarəetməsi.
 
 - `Product` - `Id`, `Name`, `Price`, `StockCount`.
-- `IProductService` / `ProductService` - add, list, find and delete products.
-- `IOrderService` / `OrderService` - create an order (checks that the product exists, the quantity is positive and enough stock is available) and calculate the total price. `OrderService` receives `IProductService` through its constructor.
+- `IProductService` / `ProductService` - məhsul əlavə etmə, siyahı, ID ilə axtarış və silmə.
+- `IOrderService` / `OrderService` - sifariş yaratma (məhsulun olması, miqdarın müsbət olması və stokun kifayət etməsi yoxlanılır) və ümumi qiymətin hesablanması. `OrderService` `IProductService`-i constructor vasitəsilə alır.
 
-## How to run
+## İşə salmaq
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+[.NET 10 SDK](https://dotnet.microsoft.com/download) lazımdır.
 
 ```bash
-# Task 1
+# Tapşırıq 1
 dotnet run --project Task1-InterfaceStaticExtension
 
-# Task 2
+# Tapşırıq 2
 dotnet run --project Task2-OnlineShopping
 ```
 
-Or open `CSharp-Homework-Tasks.slnx` in Visual Studio, right-click the project you want, choose **Set as Startup Project** and press `F5`.
+Visual Studio-da `CSharp-Homework-Tasks.slnx` faylını açın, istədiyiniz layihəyə sağ klikləyin, **Set as Startup Project** seçin və `F5` basın.
 
-## Project structure
+## Qovluq strukturu
 
 ```
 CSharp-Homework-Tasks/
